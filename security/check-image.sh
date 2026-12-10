@@ -66,7 +66,7 @@ done < <(grep -iE '^[[:space:]]*FROM[[:space:]]' "$DOCKERFILE")
 echo "== 2. User the container runs as"
 user="$(docker image inspect --format '{{.Config.User}}' "$IMAGE")"
 case "$user" in
-  "" | root | 0 | 0:* | root:*) fail "image runs as root, add a non-root USER (the node images ship a user named node)" ;;
+  "" | root | 0 | 0:* | root:* | *:0 | *:root) fail "image runs as root or root group, add a non-root USER (the node images ship a user named node)" ;;
   *) pass "image runs as user '$user'" ;;
 esac
 
