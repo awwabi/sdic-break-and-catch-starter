@@ -21,6 +21,9 @@ RULES=(
   "Private key"         ""   "-----BEGIN [A-Z ]*PRIVATE KEY-----"
   "Password in URL"     ""   "[a-zA-Z][a-zA-Z0-9+.-]*://[^/:@[:space:]]+:[^/@[:space:]]+@"
   "Hardcoded secret"    "-i" "(password|passwd|pwd|secret|token|api[_-]?key|access[_-]?key|private[_-]?key)[a-z0-9_]*[\"']?[[:space:]]*[:=][[:space:]]*[\"'][^\"'[:space:]$][^\"'[:space:]]{7,}[\"']"
+  "JWT token"           ""   "eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}"
+  "Bearer token"        "-i" "Bearer[[:space:]]+[A-Za-z0-9._-]{20,}"
+  "Service secret key"  ""   "sk[_-](live|test|proj)?[_-]?[A-Za-z0-9]{20,}"
 )
 
 findings=0

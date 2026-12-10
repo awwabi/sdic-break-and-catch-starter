@@ -75,7 +75,7 @@ cid="$(docker create "$IMAGE")"
 os_release="$(docker cp -L "$cid:/etc/os-release" - 2>/dev/null | tar -xO 2>/dev/null)"
 docker rm "$cid" >/dev/null
 if [ -z "$os_release" ]; then
-  warn "no /etc/os-release in the image, cannot tell which OS it uses"
+  fail "no /etc/os-release in the image, cannot verify OS end-of-life status"
 else
   os_id="$(sed -n 's/^ID=//p' <<<"$os_release" | tr -d '"')"
   os_version="$(sed -n 's/^VERSION_ID=//p' <<<"$os_release" | tr -d '"')"
@@ -87,7 +87,7 @@ echo "== 4. Node.js runtime inside the image"
 node_version="$(docker image inspect --format '{{range .Config.Env}}{{println .}}{{end}}' "$IMAGE" |
   sed -n 's/^NODE_VERSION=//p')"
 if [ -z "$node_version" ]; then
-  warn "NODE_VERSION is not set in the image, cannot tell which Node.js it uses"
+  fail "NODE_VERSION is not set in the image, cannot verify Node.js end-of-life status"
 else
   eol_check node "${node_version%%.*}" "Node.js $node_version"
 fi
